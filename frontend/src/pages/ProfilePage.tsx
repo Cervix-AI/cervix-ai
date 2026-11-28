@@ -49,7 +49,7 @@ export default function ProfilePage({ user, onSave }: { user: User; onSave: (use
     onSave(updated); setMessage('Cambios guardados en este navegador.'); setError('')
   }
   return <>
-    <div className="clinic-heading"><div><h1>Mi perfil</h1><p>Personaliza tu información profesional y el propósito de tu espacio.</p></div><span className="clinic-badge">• Perfil de demostración</span></div>
+    <div className="clinic-heading"><div><h1>Mi perfil</h1><p>Personaliza tu información profesional y el propósito de tu espacio.</p></div><span className="clinic-badge">• Perfil</span></div>
     <form className="profile-layout" onSubmit={save}>
       <aside className="clinic-stack profile-summary">
         <section className="clinic-panel profile-identity">
@@ -62,7 +62,6 @@ export default function ProfilePage({ user, onSave }: { user: User; onSave: (use
           <small>{form.avatar ? 'Vista previa del avatar. Guarda los cambios para conservarlo.' : 'Se muestran tus iniciales. Puedes añadir una imagen JPG o PNG de hasta 2 MB.'}</small>
           {form.avatar && <button type="button" className="clinic-text-button" onClick={() => { change('avatar', ''); if (upload.current) upload.current.value = '' }}>Usar iniciales</button>}
         </section>
-        <section className="clinic-panel tint-panel profile-note"><Info size={20} className="accent" /><h2>Un perfil ilustrativo</h2><p>Tu información se utiliza en este espacio de demostración y se guarda en el navegador. No representa una verificación de identidad ni de credenciales profesionales.</p></section>
       </aside>
       <div className="clinic-stack profile-editor">
         <section className="clinic-panel"><h2>Información profesional</h2><p className="profile-section-description">Estos datos se muestran únicamente en tu espacio de demostración.</p>
