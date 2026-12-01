@@ -118,7 +118,7 @@ export default function Landing() {
                 <a className="btn btn--primary btn--lg" href="/registro" onClick={open('register')}><Icon n="arrow" />Registrarse</a>
                 <a className="btn btn--dark btn--lg" href="/login" onClick={open('login')}>Iniciar sesión</a>
               </div>
-              <p className="note"><a href="/demo" style={{color:"#bdb4ff"}}>Explorar demostración →</a></p><p className="note"><Icon n="shield" />Diseñado como apoyo a profesionales de salud. No sustituye el diagnóstico.</p>
+              <p className="note"><a href="/login" style={{color:"#bdb4ff"}}>Acceder a la plataforma →</a></p><p className="note"><Icon n="shield" />Diseñado como apoyo a profesionales de salud. No sustituye el diagnóstico.</p>
             </div>
             <figure className="hero__media">
               <img src="/landing/hero-delula.png" alt="Ilustración de una célula con patrones de análisis de imagen" />
@@ -269,7 +269,7 @@ export default function Landing() {
         </div>
         <div className="wrap foot__bar">
           <span>© 2026 Cérvix-AI. Todos los derechos reservados.</span>
-          <span>Entorno de demostración · No usar como único fundamento diagnóstico</span>
+          <span>Apoyo a la revisión profesional · No sustituye el diagnóstico médico</span>
         </div>
       </footer>
 

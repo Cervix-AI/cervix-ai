@@ -195,3 +195,51 @@ python -m uvicorn src.api.main:app --reload
 El paquete del modelo debe incluir sus metadatos (`package.json`) y los pesos
 (`model.pt`). La configuración actual contiene un modelo con clases
 `ANORMAL` y `NORMAL`.
+
+## Desplegar en Railway
+
+El despliegue usa dos servicios en el mismo proyecto Railway: la API (Dockerfile
+de la raíz) y el frontend (Dockerfile de `frontend/`). El frontend sirve la
+aplicación estática y reenvía `/api` a la API mediante la red privada de Railway;
+así el navegador usa el mismo dominio para la aplicación y las cookies de sesión.
+
+1. Sube el repositorio a GitHub y crea un proyecto Railway desde ese repositorio.
+2. Añade un servicio PostgreSQL al proyecto.
+3. Configura el servicio de la API con la raíz del repositorio como directorio
+   raíz y `Dockerfile` como Dockerfile. Configura estas variables:
+
+   ```text
+   DATABASE_URL=${{Postgres.DATABASE_URL}}
+   COOKIE_SECURE=true
+   FRONTEND_URL=https://<dominio-publico-del-frontend>
+   CORS_ORIGINS=https://<dominio-publico-del-frontend>
+   ```
+
+   Reemplaza `Postgres` por el nombre exacto de tu servicio de base de datos.
+   El backend adapta automáticamente los prefijos `postgres://` y
+   `postgresql://` de Railway al controlador `psycopg` instalado. Railway asigna
+   `PORT` automáticamente; no lo definas manualmente. El servicio responde en
+   `/salud`, que puedes usar como ruta de health check.
+4. Añade otro servicio desde el mismo repositorio para el frontend. Configura
+   `frontend/` como directorio raíz y `Dockerfile` como Dockerfile. Así se
+   construye React y Nginx sirve `dist`, incluyendo el fallback necesario para
+   las rutas del cliente.
+5. En las variables del servicio frontend define:
+
+   ```text
+   API_UPSTREAM=http://${{api.RAILWAY_PRIVATE_DOMAIN}}:${{api.PORT}}
+   ```
+
+   Reemplaza `api` por el nombre exacto del servicio backend. `API_UPSTREAM` es
+   una URL interna sin ruta y sin `/` al final. Railway debe desplegar ambos
+   servicios en el mismo proyecto para que la red privada los conecte.
+6. Despliega y abre el dominio público asignado al frontend. Verifica el
+   registro/inicio de sesión y el análisis de una imagen; revisa los logs de
+   ambos servicios si algo falla.
+
+El modelo real requiere PyTorch y las dependencias de `requirements-ml.txt`; el
+Dockerfile instala versiones CPU para evitar depender de una GPU. Si quieres
+habilitar la recuperación de contraseñas, agrega también las variables SMTP
+(`SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` y `SMTP_FROM`) al
+servicio backend. No guardes secretos en Git ni uses imágenes clínicas
+identificables sin la autorización y protección correspondientes.

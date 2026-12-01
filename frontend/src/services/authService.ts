@@ -22,7 +22,7 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
             headers: { 'Content-Type': 'application/json', ...init?.headers },
         })
     } catch {
-        throw new Error('No se pudo conectar con el backend. Inicia la API en http://localhost:8000.')
+        throw new Error('No se pudo conectar con la API. Intenta de nuevo más tarde.')
     }
     if (!response.ok) {
         const body = await response.json().catch(() => null) as { detail?: string } | null

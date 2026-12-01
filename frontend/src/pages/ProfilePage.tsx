@@ -49,7 +49,7 @@ export default function ProfilePage({ user, onSave }: { user: User; onSave: (use
     onSave(updated); setMessage('Cambios guardados en este navegador.'); setError('')
   }
   return <>
-    <div className="clinic-heading"><div><h1>Mi perfil</h1><p>Personaliza tu información profesional y el propósito de tu espacio.</p></div><span className="clinic-badge">• Perfil de demostración</span></div>
+    <div className="clinic-heading"><div><h1>Mi perfil</h1><p>Personaliza tu información profesional y el propósito de tu espacio.</p></div><span className="clinic-badge">• Perfil</span></div>
     <form className="profile-layout" onSubmit={save}>
       <aside className="clinic-stack profile-summary">
         <section className="clinic-panel profile-identity">
@@ -62,17 +62,16 @@ export default function ProfilePage({ user, onSave }: { user: User; onSave: (use
           <small>{form.avatar ? 'Vista previa del avatar. Guarda los cambios para conservarlo.' : 'Se muestran tus iniciales. Puedes añadir una imagen JPG o PNG de hasta 2 MB.'}</small>
           {form.avatar && <button type="button" className="clinic-text-button" onClick={() => { change('avatar', ''); if (upload.current) upload.current.value = '' }}>Usar iniciales</button>}
         </section>
-        <section className="clinic-panel tint-panel profile-note"><Info size={20} className="accent" /><h2>Un perfil ilustrativo</h2><p>Tu información se utiliza en este espacio de demostración y se guarda en el navegador. No representa una verificación de identidad ni de credenciales profesionales.</p></section>
       </aside>
       <div className="clinic-stack profile-editor">
-        <section className="clinic-panel"><h2>Información profesional</h2><p className="profile-section-description">Estos datos se muestran únicamente en tu espacio de demostración.</p>
+        <section className="clinic-panel"><h2>Información profesional</h2><p className="profile-section-description">Administra la información que identifica tu espacio profesional.</p>
           <div className="profile-fields">
             <label className="clinic-field">Nombre para mostrar<input required maxLength={100} value={form.nombreVisible} onChange={e => change('nombreVisible', e.target.value)} autoComplete="name" /></label>
             <label className="clinic-field">Rol profesional<input required maxLength={100} value={form.profesion} onChange={e => change('profesion', e.target.value)} placeholder="Profesional de salud" /></label>
           </div>
           <label className="clinic-field">Especialidad<input maxLength={100} value={form.especialidad} onChange={e => change('especialidad', e.target.value)} placeholder="Ej. Ginecología" /></label>
           <label className="clinic-field">Institución / consulta<input required maxLength={160} value={form.institucion} onChange={e => change('institucion', e.target.value)} autoComplete="organization" /><small>Indica la institución o consulta de tu entorno autorizado.</small></label>
-          <label className="clinic-field">Correo profesional<input required type="email" value={form.email} onChange={e => change('email', e.target.value)} autoComplete="email" /><small>No se envían comunicaciones desde esta demostración.</small></label>
+          <label className="clinic-field">Correo profesional<input required type="email" value={form.email} onChange={e => change('email', e.target.value)} autoComplete="email" /><small>Utiliza un correo profesional al que tengas acceso.</small></label>
         </section>
         <section className="clinic-panel"><h2>Objetivo profesional</h2><label className="clinic-field">¿Cómo quieres utilizar Cérvix-AI?<textarea rows={3} maxLength={1200} value={form.objetivoTexto} onChange={e => change('objetivoTexto', e.target.value)} placeholder="Describe el propósito de tu espacio de trabajo…" /><small>Evita incluir información personal de pacientes o identificadores clínicos.</small></label></section>
         {error && <p className="clinic-error" role="alert">{error}</p>}
@@ -80,6 +79,6 @@ export default function ProfilePage({ user, onSave }: { user: User; onSave: (use
         <div className="profile-save-row"><small>Los datos pueden editarse. Los cambios se guardan de forma local.</small><div className="clinic-actions"><button type="button" className="clinic-btn" onClick={cancel}>Cancelar</button><button className="clinic-btn primary" type="submit"><Check size={17} />Guardar cambios</button></div></div>
       </div>
     </form>
-    <div className="clinic-notice"><Info size={16} /><span>Entorno de demostración. Completa solo información apropiada para este prototipo; no incluyas datos de pacientes.</span></div>
+    <div className="clinic-notice"><Info size={16} /><span>Mantén actualizada tu información profesional. No incluyas datos identificables de pacientes en tu perfil.</span></div>
   </>
 }
