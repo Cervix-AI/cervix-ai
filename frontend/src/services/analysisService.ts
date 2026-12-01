@@ -29,7 +29,7 @@ export async function analyzeImage(file: File, preview: string, modality: Modali
   try {
     response = await fetch('/api/analysis', { method: 'POST', credentials: 'include', body })
   } catch {
-    throw new Error('No se pudo conectar con el backend. Inicia la API en http://localhost:8000.')
+    throw new Error('No se pudo conectar con la API. Intenta de nuevo más tarde.')
   }
   if (!response.ok) {
     const error = await response.json().catch(() => null) as { detail?: string } | null
